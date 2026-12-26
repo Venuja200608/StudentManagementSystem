@@ -1,0 +1,37 @@
+name: Java Daily Maintenance
+
+on:
+  schedule:
+    # Daily at 21:07 Sri Lanka time (UTC+5:30)
+    - cron: '37 15 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  compile-and-check:
+    name: Compile and check Java source
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Check whitespace errors
+        run: git diff --check
+
+      - name: Compile StudentManagementSystem
+        run: |
+          mkdir -p "$RUNNER_TEMP/java-classes"
+          javac -Xlint:all -d "$RUNNER_TEMP/java-classes" StudentManagementSystem.java
