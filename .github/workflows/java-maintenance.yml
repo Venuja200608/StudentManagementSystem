@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   compile-and-check:
-    name: Compile and check Java source
+    name: Compile and test Java source
     runs-on: ubuntu-latest
 
     steps:
@@ -31,7 +31,10 @@ jobs:
       - name: Check whitespace errors
         run: git diff --check
 
-      - name: Compile StudentManagementSystem
+      - name: Compile application and tests
         run: |
           mkdir -p "$RUNNER_TEMP/java-classes"
-          javac -Xlint:all -d "$RUNNER_TEMP/java-classes" StudentManagementSystem.java
+          javac -Xlint:all -d "$RUNNER_TEMP/java-classes" StudentManagementSystem.java StudentManagementSystemTest.java
+
+      - name: Run tests
+        run: java -cp "$RUNNER_TEMP/java-classes" StudentManagementSystemTest
